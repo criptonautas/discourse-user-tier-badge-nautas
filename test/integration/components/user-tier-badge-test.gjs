@@ -181,6 +181,17 @@ module("User Tier Badge | menu box", function (hooks) {
       .hasAttribute("href", "/badges/30/badge-30");
   });
 
+  test("shows a name typed as plain text instead of a locale key", async function (assert) {
+    settings.tiers = [{ name: "agoristas", badge_ids: "10,11", group: [] }];
+    stub({ earned: [] });
+    await render(<template><UserTierBadge /></template>);
+
+    assert.dom(".user-tier-badge__progress-label").hasText("agoristas 0 / 2");
+    assert
+      .dom(".user-tier-badge__description")
+      .hasText("first steps: introduce yourself, ask, comment");
+  });
+
   test("renders nothing when no tier has badge ids", async function (assert) {
     settings.tiers = [{ name: "user_badge.tiers.tier_1", badge_ids: "" }];
     stub({ earned: [] });

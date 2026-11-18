@@ -79,23 +79,23 @@ export default class UserTierBadge extends Component {
     return name ? getURL(`/g/${name}`) : null;
   }
 
-  // Optional one-line description, keyed beside the tier's name
-  // (user_badge.tiers.x -> user_badge.descriptions.x). lookup() and not i18n():
-  // it gives "" for a key left blank and undefined for an absent one, where
-  // i18n() on Discourse 2026.3 renders both as a "[missing ...]" marker.
-  descriptionFor(name) {
-    const key = name.replace(
-      /^user_badge\.tiers\./,
-      "user_badge.descriptions."
+  // Optional one-line description per position (user_badge.descriptions.tier_N),
+  // so it works whatever the tier's name holds. lookup() and not i18n(): it
+  // gives "" for a key left blank and undefined for an absent one, where i18n()
+  // on Discourse 2026.3 renders both as a "[missing ...]" marker.
+  descriptionFor(position) {
+    return (
+      I18n.lookup(themePrefix(`user_badge.descriptions.tier_${position}`)) ||
+      null
     );
-    return key === name ? null : I18n.lookup(themePrefix(key)) || null;
   }
 
   tierView(tier, position, total) {
     return {
-      name: tier.name,
+      // A locale key always has a dot; anything else is the name typed as-is.
+      label: tier.name.includes(".") ? i18n(themePrefix(tier.name)) : tier.name,
       groupUrl: tier.groupUrl,
-      description: this.descriptionFor(tier.name),
+      description: this.descriptionFor(position),
       position,
       total,
     };
@@ -225,10 +225,10 @@ export default class UserTierBadge extends Component {
                 <span class="user-tier-badge__progress-label">
                   {{#if data.tier.groupUrl}}
                     <a href={{data.tier.groupUrl}}>
-                      {{i18n (themePrefix data.tier.name)}}
+                      {{data.tier.label}}
                     </a>
                   {{else}}
-                    <span>{{i18n (themePrefix data.tier.name)}}</span>
+                    <span>{{data.tier.label}}</span>
                   {{/if}}
                   {{#unless data.isDone}}
                     <span class="user-tier-badge__progress-count">
