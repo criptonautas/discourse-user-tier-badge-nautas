@@ -14,8 +14,19 @@ completar el conjunto desbloquea un grupo.
   insignias se consiguieron, una barra de progreso y la lista de las que faltan.
   Los niveles largos muestran cinco filas (primero las que faltan) y un enlace
   «ver todos» a `/badges`. Seguir cualquier enlace del recuadro cierra el menú.
+- **Nivel y descripción**: bajo la barra, «nivel N de M» y una descripción opcional de
+  una línea por posición de nivel, desde las traducciones del componente
+  (`user_badge.descriptions.tier_N`; vacía no muestra nada).
+- **El nivel alcanzado sigue a la vista**: cuando se completan todos los niveles, el
+  último conserva su barra llena y su descripción, con un mensaje de cierre en lugar de
+  la lista.
+- **Aviso de «casi»**: en el último nivel, un miembro que tiene su primera insignia (la
+  que se otorga al llegar a `karma_goal` de karma total) y alcanzó ese puntaje ve un
+  aviso sobre la lista mientras le falte la segunda. El karma es el total de
+  discourse-gamification de la tarjeta de usuario; sin el plugin no hay aviso.
 - **Niveles definidos por ids de insignias** en un ajuste `objects`, una fila por nivel con
-  el grupo que desbloquea. Pertenecer al grupo también satisface el nivel, así que una
+  el grupo que desbloquea. El `name` de un nivel es una clave de traducción bajo
+  `user_badge.tiers` (cualquier cosa con un punto) o el nombre en texto plano. Pertenecer al grupo también satisface el nivel, así que una
   suscripción o una concesión manual cuentan.
 - **Insignias de nivel recientes**: quién obtuvo una más recientemente, de la más nueva a la más
   antigua, una fila por miembro. No se coloca en ningún sitio por defecto; ver
@@ -26,7 +37,7 @@ completar el conjunto desbloquea un grupo.
 ## Requisitos
 
 El recuadro se inserta en el outlet `custom-user-menu-after-user-info`, que solo existe con
-[discourse-custom-user-menu-nautas](https://github.com/somos-criptonautas/discourse-custom-user-menu-nautas)
+[discourse-custom-user-menu-nautas](https://github.com/criptonautas/discourse-custom-user-menu-nautas)
 (fork del Custom User Menu de Manuel Kostka). Sin él el recuadro simplemente no aparece; nada
 se rompe. El bloque `theme:user-tier-badge:badge` sigue registrado para los temas que quieran
 colocarlo ellos mismos en un outlet de bloques.
@@ -34,7 +45,7 @@ colocarlo ellos mismos en un outlet de bloques.
 ## Insignias recientes en la barra lateral derecha
 
 [Right Sidebar Blocks](https://github.com/discourse/discourse-right-sidebar-blocks)
-muestra cualquier componente por su nombre, así que acá no hace falta nada más. Agregá
+muestra cualquier componente por su nombre, así que aquí no hace falta nada más. Agrega
 esta fila a su ajuste `blocks`:
 
 ```json

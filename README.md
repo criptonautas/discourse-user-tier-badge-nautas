@@ -14,8 +14,20 @@ unlocks a group.
   badges are earned, a progress bar and a checklist of the badges still
   missing. Long tiers show five rows (unearned first) and a "see all" link to
   `/badges`. Following any link in the box closes the menu.
+- **Level and description** — under the bar, "level N of M" and an optional
+  one-line description per tier position, from the component's translations
+  (`user_badge.descriptions.tier_N`; blank shows none).
+- **The reached tier stays on show** — once every tier is complete, the last
+  one keeps its full bar and description, with a closing message instead of
+  the checklist.
+- **"Almost there" nudge** — on the last tier, a member who holds its first
+  badge (the one awarded at `karma_goal` total karma) and has reached that
+  score sees a nudge above the checklist while the second badge is missing.
+  Karma is the user card's discourse-gamification total; without the plugin
+  there is no nudge.
 - **Tiers defined by badge ids** in an `objects` setting, one row per tier with
-  the group it unlocks. Holding the group also satisfies the tier, so a
+  the group it unlocks. A tier's `name` is either a locale key under
+  `user_badge.tiers` (anything with a dot) or the name as plain text. Holding the group also satisfies the tier, so a
   subscription or a manual grant counts.
 - **Recent tier badges** — who most recently earned one, newest first, one row
   per member. Not placed anywhere by default; see
@@ -26,7 +38,7 @@ unlocks a group.
 ## Requirements
 
 The box renders into the `custom-user-menu-after-user-info` outlet, which only
-[discourse-custom-user-menu-nautas](https://github.com/somos-criptonautas/discourse-custom-user-menu-nautas)
+[discourse-custom-user-menu-nautas](https://github.com/criptonautas/discourse-custom-user-menu-nautas)
 provides (a fork of Manuel Kostka's Custom User Menu). Without it the box simply
 doesn't show; nothing breaks. The block `theme:user-tier-badge:badge` is still
 registered for themes that want to place the box in a block outlet themselves.
