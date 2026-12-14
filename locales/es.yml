@@ -12,6 +12,8 @@ es:
     completed: "completaste todos los retos y te seguimos como ejemplo"
     almost_there: "estás muy cerca, solo resta pensar fuera de la caja!"
     of_total: "nivel %{current} de %{total}"
+    level: "nivel"
+    level_zero: "nuevos"
     see_all: "ver todos"
     tiers:
       tier_1: "anons"

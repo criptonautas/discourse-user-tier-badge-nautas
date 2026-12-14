@@ -29,6 +29,11 @@ unlocks a group.
   the group it unlocks. A tier's `name` is either a locale key under
   `user_badge.tiers` (anything with a dot) or the name as plain text. Holding the group also satisfies the tier, so a
   subscription or a manual grant counts.
+- **Tier card on the redesigned profile** — with core's `user_profile_redesign`
+  upcoming change on, the Summary tab's stats grid gets a card beside the trust
+  level one: the tier reached, one segment per tier and "level N of M".
+  Level zero reads "newcomers" (`user_badge.level_zero`). Nothing shows in the
+  old profile layout.
 - **Recent tier badges** — who most recently earned one, newest first, one row
   per member. Not placed anywhere by default; see
   [Recent tier badges in the right sidebar](#recent-tier-badges-in-the-right-sidebar).

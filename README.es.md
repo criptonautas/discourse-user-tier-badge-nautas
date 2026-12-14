@@ -28,6 +28,11 @@ completar el conjunto desbloquea un grupo.
   el grupo que desbloquea. El `name` de un nivel es una clave de traducción bajo
   `user_badge.tiers` (cualquier cosa con un punto) o el nombre en texto plano. Pertenecer al grupo también satisface el nivel, así que una
   suscripción o una concesión manual cuentan.
+- **Tarjeta de nivel en el perfil rediseñado**: con el cambio próximo
+  `user_profile_redesign` de core activo, la grilla de estadísticas de la
+  pestaña Resumen suma una tarjeta junto a la de nivel de confianza: el nivel
+  alcanzado, un segmento por nivel y «nivel N de M». El nivel cero se lee
+  «nuevos» (`user_badge.level_zero`). En el diseño de perfil anterior no aparece.
 - **Insignias de nivel recientes**: quién obtuvo una más recientemente, de la más nueva a la más
   antigua, una fila por miembro. No se coloca en ningún sitio por defecto; ver
   [Insignias recientes en la barra lateral derecha](#insignias-recientes-en-la-barra-lateral-derecha).

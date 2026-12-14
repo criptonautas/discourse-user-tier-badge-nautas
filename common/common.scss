@@ -266,3 +266,16 @@
 .rs-component.rs-recent-tier-badges:not(:has(.recent-tier-badges__layout)) {
   display: none;
 }
+
+// Tier card in the redesigned profile's stats grid. The outlet wraps it in an
+// <li> grid cell; fill that cell like core's own cards, and drop the cell when
+// the card renders nothing (old profile layout, or no tiers configured).
+.stats-user-tier {
+  --stat-color: var(--tertiary);
+  box-sizing: border-box;
+  height: 100%;
+}
+
+.user-summary-stat-outlet.user-tier:not(:has(.stats-user-tier)) {
+  display: none;
+}

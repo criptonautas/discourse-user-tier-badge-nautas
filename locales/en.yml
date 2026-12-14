@@ -12,6 +12,8 @@ en:
     completed: "you completed every challenge and we follow your example"
     almost_there: "you are very close, all that's left is to think outside the box!"
     of_total: "level %{current} of %{total}"
+    level: "level"
+    level_zero: "newcomers"
     see_all: "see all"
     tiers:
       tier_1: "anons"

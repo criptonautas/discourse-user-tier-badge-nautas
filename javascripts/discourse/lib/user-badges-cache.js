@@ -1,3 +1,5 @@
+import { ajax } from "discourse/lib/ajax";
+
 // Version is part of the key, so bumping it orphans every old entry instead of
 // needing a migration.
 const CACHE_VERSION = "v2";
@@ -35,4 +37,13 @@ export async function cachedFetch(name, userId, loader) {
   }
 
   return data;
+}
+
+// Ids of the badges a member holds, whoever is looking: the menu asks for the
+// signed-in member, the profile card for the profile's owner.
+export function earnedBadgeIds(user) {
+  return cachedFetch("earned-badges", user.id, async () => {
+    const json = await ajax(`/user-badges/${user.username}.json`);
+    return (json.badges || []).map((badge) => badge.id);
+  });
 }

@@ -8,8 +8,8 @@ import { ajax } from "discourse/lib/ajax";
 import { bind } from "discourse/lib/decorators";
 import getURL from "discourse/lib/get-url";
 import I18n, { i18n } from "discourse-i18n";
-import { parseBadgeIds } from "../lib/tiers";
-import { cachedFetch } from "../lib/user-badges-cache";
+import { tierLabel, tierProgress } from "../lib/tiers";
+import { cachedFetch, earnedBadgeIds } from "../lib/user-badges-cache";
 
 // The user menu is ~15.5rem wide: past this many rows the list is cut, unearned
 // badges first, and "see all" links to /badges.
@@ -29,13 +29,6 @@ export default class UserTierBadge extends Component {
     if (event.target.closest("a[href]")) {
       this.args.closeMenu?.();
     }
-  }
-
-  async earnedBadgeIds() {
-    return cachedFetch("earned-badges", this.currentUser.id, async () => {
-      const json = await ajax(`/user-badges/${this.currentUser.username}.json`);
-      return (json.badges || []).map((badge) => badge.id);
-    });
   }
 
   // Name and slug for every badge on the site. The user's own payload only
@@ -92,34 +85,19 @@ export default class UserTierBadge extends Component {
 
   tierView(tier, position, total) {
     return {
-      // A locale key always has a dot; anything else is the name typed as-is.
-      label: tier.name.includes(".") ? i18n(themePrefix(tier.name)) : tier.name,
-      groupUrl: tier.groupUrl,
+      label: tierLabel(tier.name),
+      groupUrl: this.groupUrl(tier.group),
       description: this.descriptionFor(position),
       position,
       total,
     };
   }
 
-  // A tier's group can be granted without the badges — by subscription or by
-  // hand — so holding it satisfies the tier on its own. visibleGroups, not the
-  // deprecated groups alias: a group the server does not serialize is simply
-  // not counted, which fails towards showing the tier as still open.
-  hasGroup(group) {
-    const id = [].concat(group ?? [])[0];
-    if (!id) {
-      return false;
-    }
-    return this.currentUser.visibleGroups?.some((g) => g.id === id) ?? false;
-  }
-
-  // Tiers are evaluated top to bottom: the block shows the first unsatisfied
-  // one. A tier is satisfied by earning every badge in it OR by holding its
-  // group, since the group can also arrive via a subscription or by hand.
+  // The block shows the first unsatisfied tier, see tierProgress().
   @bind
   async loadData() {
     const [earnedIds, badges, karma] = await Promise.all([
-      this.earnedBadgeIds(),
+      earnedBadgeIds(this.currentUser),
       this.allBadges(),
       this.karma(),
     ]);
@@ -127,14 +105,12 @@ export default class UserTierBadge extends Component {
     const earned = new Set(earnedIds);
     const byId = new Map(badges.map((badge) => [badge.id, badge]));
 
-    const tiers = (settings.tiers || [])
-      .map((tier) => ({
-        name: tier.name,
-        badgeIds: parseBadgeIds(tier.badge_ids),
-        hasGroup: this.hasGroup(tier.group),
-        groupUrl: this.groupUrl(tier.group),
-      }))
-      .filter((tier) => tier.badgeIds.length);
+    // visibleGroups, not the deprecated groups alias: a group the server does
+    // not serialize is not counted, which fails towards the tier still open.
+    const { tiers, nextIndex } = tierProgress(
+      earned,
+      new Set((this.currentUser.visibleGroups || []).map((g) => g.id))
+    );
 
     // No tier has usable badge ids: nothing to show.
     if (!tiers.length) {
@@ -142,9 +118,6 @@ export default class UserTierBadge extends Component {
     }
 
     const total = tiers.length;
-    const nextIndex = tiers.findIndex(
-      (tier) => !tier.hasGroup && !tier.badgeIds.every((id) => earned.has(id))
-    );
 
     // Every tier satisfied: the last one stays on show, full, so the member
     // still sees which level they reached and what it means.
