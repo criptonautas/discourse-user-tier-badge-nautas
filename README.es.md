@@ -16,7 +16,8 @@ completar el conjunto desbloquea un grupo.
   «ver todos» a `/badges`. Seguir cualquier enlace del recuadro cierra el menú.
 - **Nivel y descripción**: bajo la barra, «nivel N de M» y una descripción opcional de
   una línea por posición de nivel, desde las traducciones del componente
-  (`user_badge.descriptions.tier_N`; vacía no muestra nada).
+  (`user_badge.descriptions.tier_N`; vacía no muestra nada). En el menú del
+  avatar se oculta para no alargarlo.
 - **El nivel alcanzado sigue a la vista**: cuando se completan todos los niveles, el
   último conserva su barra llena y su descripción, con un mensaje de cierre en lugar de
   la lista.

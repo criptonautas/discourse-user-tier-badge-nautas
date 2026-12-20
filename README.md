@@ -16,7 +16,8 @@ unlocks a group.
   `/badges`. Following any link in the box closes the menu.
 - **Level and description** — under the bar, "level N of M" and an optional
   one-line description per tier position, from the component's translations
-  (`user_badge.descriptions.tier_N`; blank shows none).
+  (`user_badge.descriptions.tier_N`; blank shows none). Hidden in the avatar
+  menu, which is long enough already.
 - **The reached tier stays on show** — once every tier is complete, the last
   one keeps its full bar and description, with a closing message instead of
   the checklist.

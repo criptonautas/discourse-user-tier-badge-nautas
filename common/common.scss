@@ -151,6 +151,11 @@
     display: block;
     padding: 0 var(--space-4) var(--space-4);
   }
+
+  // The menu is already long; the description stays in the sidebars only.
+  .user-tier-badge__description {
+    display: none;
+  }
 }
 
 // discourse-right-sidebar-blocks wraps every block in .rs-component, and themes
