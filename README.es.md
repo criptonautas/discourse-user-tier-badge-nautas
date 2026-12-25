@@ -11,7 +11,7 @@ completar el conjunto desbloquea un grupo.
 ## Características
 
 - **Progreso por nivel en el menú del avatar**: el nivel alcanzado («nivel N de M»),
-  una barra de progreso hacia el siguiente, «a X retos de ser @grupo» y la lista de
+  una barra de progreso hacia el siguiente, «X retos de @grupo» y la lista de
   insignias de ese nivel, con tick las conseguidas. Los niveles largos muestran cinco
   filas (primero las que faltan) y un enlace «ver todos» a `/badges`. El `[prefijo]`
   inicial del nombre de una insignia no se muestra. Seguir cualquier enlace del recuadro
