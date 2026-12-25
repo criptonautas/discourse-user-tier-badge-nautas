@@ -15,6 +15,11 @@ import { cachedFetch, earnedBadgeIds } from "../lib/user-badges-cache";
 // badges first, and "see all" links to /badges.
 const MAX_QUESTS = 5;
 
+// Badge names carry an ordering prefix, "[#01] say hello", that is noise here.
+function questName(name) {
+  return name.replace(/^\[[^\]]*\]\s*/, "") || name;
+}
+
 export default class UserTierBadge extends Component {
   @service currentUser;
   @service nautasKarma; // nautalist theme only; undefined elsewhere
@@ -66,10 +71,9 @@ export default class UserTierBadge extends Component {
   // name so the tier can link to /g/, and fall back to plain text: groups the
   // viewer can't see are not serialized, so an unresolved id must not become a
   // broken link.
-  groupUrl(group) {
+  groupName(group) {
     const id = [].concat(group ?? [])[0];
-    const name = id ? this.site.groupsById?.[id]?.name : null;
-    return name ? getURL(`/g/${name}`) : null;
+    return (id && this.site.groupsById?.[id]?.name) || null;
   }
 
   // Optional one-line description per position (user_badge.descriptions.tier_N),
@@ -83,17 +87,23 @@ export default class UserTierBadge extends Component {
     );
   }
 
-  tierView(tier, position, total) {
+  // The member's own level, 0 being the one before any tier.
+  reachedView(tiers, reached) {
+    const tier = tiers[reached - 1];
+    const group = this.groupName(tier?.group);
+
     return {
-      label: tierLabel(tier.name),
-      groupUrl: this.groupUrl(tier.group),
-      description: this.descriptionFor(position),
-      position,
-      total,
+      label: tier
+        ? tierLabel(tier.name)
+        : i18n(themePrefix("user_badge.level_zero")),
+      groupUrl: group ? getURL(`/g/${group}`) : null,
+      position: reached,
+      total: tiers.length,
     };
   }
 
-  // The block shows the first unsatisfied tier, see tierProgress().
+  // Heads the box with the tier reached and lists the badges of the first
+  // unsatisfied one, see tierProgress().
   @bind
   async loadData() {
     const [earnedIds, badges, karma] = await Promise.all([
@@ -119,16 +129,14 @@ export default class UserTierBadge extends Component {
 
     const total = tiers.length;
 
-    // Every tier satisfied: the last one stays on show, full, so the member
-    // still sees which level they reached and what it means.
+    // Every tier satisfied: a full bar and the closing message.
     if (nextIndex === -1) {
       return {
         isDone: true,
-        tier: {
-          ...this.tierView(tiers[total - 1], total, total),
-          value: 1,
-          max: 1,
-        },
+        reached: this.reachedView(tiers, total),
+        description: this.descriptionFor(total),
+        value: 1,
+        max: 1,
       };
     }
 
@@ -154,7 +162,7 @@ export default class UserTierBadge extends Component {
 
       return {
         isEarned,
-        name: badge?.name || `#${id}`,
+        name: badge ? questName(badge.name) : `#${id}`,
         url: badge ? getURL(`/badges/${id}/${badge.slug}`) : null,
         className: isEarned
           ? "user-tier-badge__requirement --earned"
@@ -171,15 +179,21 @@ export default class UserTierBadge extends Component {
           ].slice(0, MAX_QUESTS)
         : requirements;
 
+    const nextGroup = this.groupName(next.group);
+
     return {
       isAlmost,
-      tier: {
-        ...this.tierView(next, nextIndex + 1, total),
-        requirements: shown,
-        isCapped: shown.length < requirements.length,
-        value,
-        max: requirements.length,
+      reached: this.reachedView(tiers, nextIndex),
+      description: this.descriptionFor(nextIndex + 1),
+      next: {
+        label: nextGroup ? `@${nextGroup}` : tierLabel(next.name),
+        groupUrl: nextGroup ? getURL(`/g/${nextGroup}`) : null,
+        missing: requirements.length - value,
       },
+      requirements: shown,
+      isCapped: shown.length < requirements.length,
+      value,
+      max: requirements.length,
     };
   }
 
@@ -196,35 +210,38 @@ export default class UserTierBadge extends Component {
             >
               <div class="user-tier-badge__progress">
                 <span class="user-tier-badge__progress-label">
-                  {{#if data.tier.groupUrl}}
-                    <a href={{data.tier.groupUrl}}>
-                      {{data.tier.label}}
+                  {{#if data.reached.groupUrl}}
+                    <a href={{data.reached.groupUrl}}>
+                      {{data.reached.label}}
                     </a>
                   {{else}}
-                    <span>{{data.tier.label}}</span>
+                    <span>{{data.reached.label}}</span>
                   {{/if}}
-                  {{#unless data.isDone}}
-                    <span class="user-tier-badge__progress-count">
-                      {{data.tier.value}}
-                      /
-                      {{data.tier.max}}
-                    </span>
-                  {{/unless}}
+                  <span class="user-tier-badge__position">
+                    {{i18n
+                      (themePrefix "user_badge.of_total")
+                      current=data.reached.position
+                      total=data.reached.total
+                    }}
+                  </span>
                 </span>
-                <progress
-                  value={{data.tier.value}}
-                  max={{data.tier.max}}
-                ></progress>
-                <span class="user-tier-badge__position">
-                  {{i18n
-                    (themePrefix "user_badge.of_total")
-                    current=data.tier.position
-                    total=data.tier.total
-                  }}
-                </span>
-                {{#if data.tier.description}}
+                <progress value={{data.value}} max={{data.max}}></progress>
+                {{#if data.next}}
+                  <p class="user-tier-badge__next">
+                    {{i18n
+                      (themePrefix "user_badge.to_next")
+                      count=data.next.missing
+                    }}
+                    {{#if data.next.groupUrl}}
+                      <a href={{data.next.groupUrl}}>{{data.next.label}}</a>
+                    {{else}}
+                      <span>{{data.next.label}}</span>
+                    {{/if}}
+                  </p>
+                {{/if}}
+                {{#if data.description}}
                   <p class="user-tier-badge__description">
-                    {{data.tier.description}}
+                    {{data.description}}
                   </p>
                 {{/if}}
               </div>
@@ -245,12 +262,12 @@ export default class UserTierBadge extends Component {
                 {{/if}}
 
                 <ul class="user-tier-badge__requirements">
-                  {{#each data.tier.requirements as |requirement|}}
+                  {{#each data.requirements as |requirement|}}
                     <li class={{requirement.className}}>
                       {{#if requirement.isEarned}}
-                        {{dIcon "check"}}
+                        {{dIcon "far-square-check"}}
                       {{else}}
-                        {{dIcon "xmark"}}
+                        {{dIcon "far-square"}}
                       {{/if}}
                       {{#if requirement.url}}
                         <a href={{requirement.url}}>{{requirement.name}}</a>
@@ -261,7 +278,7 @@ export default class UserTierBadge extends Component {
                   {{/each}}
                 </ul>
 
-                {{#if data.tier.isCapped}}
+                {{#if data.isCapped}}
                   <a class="user-tier-badge__see-all" href={{this.badgesUrl}}>
                     {{i18n (themePrefix "user_badge.see_all")}}
                   </a>

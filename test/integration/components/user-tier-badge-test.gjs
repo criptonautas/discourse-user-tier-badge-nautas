@@ -8,7 +8,7 @@ import UserTierBadge from "../../../discourse/components/user-tier-badge";
 // link the ones the user has not earned.
 const SITE_BADGES = [10, 11, 20, 21, 22, 23, 24, 25, 26, 30, 31].map((id) => ({
   id,
-  name: `Badge ${id}`,
+  name: `[#${id}] Badge ${id}`,
   slug: `badge-${id}`,
 }));
 
@@ -66,8 +66,14 @@ module("User Tier Badge | menu box", function (hooks) {
     assert.dom(".user-tier-badge__progress progress").hasAttribute("max", "3");
     assert
       .dom(".user-tier-badge__progress-label a")
+      .hasAttribute("href", "/g/trust_level_1", "headed by the tier reached");
+    assert.dom(".user-tier-badge__position").hasText("level 1 of 3");
+    assert
+      .dom(".user-tier-badge__next")
+      .hasText("2 challenges away from @trust_level_2");
+    assert
+      .dom(".user-tier-badge__next a")
       .hasAttribute("href", "/g/trust_level_2");
-    assert.dom(".user-tier-badge__position").hasText("level 2 of 3");
     assert
       .dom(".user-tier-badge__description")
       .doesNotExist("tier 2's description is left blank");
@@ -77,7 +83,9 @@ module("User Tier Badge | menu box", function (hooks) {
     stub({ earned: [] });
     await render(<template><UserTierBadge /></template>);
 
-    assert.dom(".user-tier-badge__position").hasText("level 1 of 3");
+    assert
+      .dom(".user-tier-badge__progress-label")
+      .hasText("newcomers level 0 of 3");
     assert
       .dom(".user-tier-badge__description")
       .hasText("first steps: introduce yourself, ask, comment");
@@ -90,6 +98,11 @@ module("User Tier Badge | menu box", function (hooks) {
     assert.dom(".user-tier-badge__requirement").exists({ count: 3 });
     assert.dom(".user-tier-badge__requirement.--earned").exists({ count: 1 });
     assert.dom(".user-tier-badge__requirement.--missing").exists({ count: 2 });
+    assert.dom(".--earned .d-icon-far-square-check").exists({ count: 1 });
+    assert.dom(".--missing .d-icon-far-square").exists({ count: 2 });
+    assert
+      .dom(".user-tier-badge__requirement:first-child")
+      .hasText("Badge 20", "the ordering prefix is dropped");
     assert
       .dom(".user-tier-badge__requirement:first-child a")
       .hasAttribute("href", "/badges/20/badge-20");
@@ -111,7 +124,9 @@ module("User Tier Badge | menu box", function (hooks) {
     assert
       .dom(".user-tier-badge__requirement.--missing")
       .exists({ count: 5 }, "the five unearned badges fill the cap");
-    assert.dom(".user-tier-badge__progress-count").hasText("2 / 7");
+    assert
+      .dom(".user-tier-badge__next")
+      .hasText("5 challenges away from anons", "no group: the tier's name");
     assert.dom(".user-tier-badge__see-all").hasAttribute("href", "/badges");
   });
 
@@ -138,12 +153,14 @@ module("User Tier Badge | menu box", function (hooks) {
     stub({ earned: [10, 11, 20, 21, 22, 30, 31], karma: 12000 });
     await render(<template><UserTierBadge /></template>);
 
-    assert.dom(".user-tier-badge__progress-label").hasText("traders");
+    assert
+      .dom(".user-tier-badge__progress-label")
+      .hasText("traders level 3 of 3");
+    assert.dom(".user-tier-badge__next").doesNotExist();
     assert
       .dom(".user-tier-badge__progress progress")
       .hasAttribute("value", "1");
     assert.dom(".user-tier-badge__progress progress").hasAttribute("max", "1");
-    assert.dom(".user-tier-badge__position").hasText("level 3 of 3");
     assert
       .dom(".user-tier-badge__message--done")
       .hasText("you completed every challenge and we follow your example");
@@ -155,6 +172,9 @@ module("User Tier Badge | menu box", function (hooks) {
     stub({ earned: [10, 11, 20, 21, 22, 30], karma: 9999 });
     await render(<template><UserTierBadge /></template>);
 
+    assert
+      .dom(".user-tier-badge__next")
+      .hasText("1 challenge away from @trust_level_3");
     assert
       .dom(".user-tier-badge__message--almost")
       .hasText(
@@ -186,7 +206,9 @@ module("User Tier Badge | menu box", function (hooks) {
     stub({ earned: [] });
     await render(<template><UserTierBadge /></template>);
 
-    assert.dom(".user-tier-badge__progress-label").hasText("agoristas 0 / 2");
+    assert
+      .dom(".user-tier-badge__next")
+      .hasText("2 challenges away from agoristas");
     assert
       .dom(".user-tier-badge__description")
       .hasText("first steps: introduce yourself, ask, comment");

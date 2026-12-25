@@ -10,14 +10,15 @@ unlocks a group.
 
 ## Features
 
-- **Tier progress in the avatar menu** — the current tier, how many of its
-  badges are earned, a progress bar and a checklist of the badges still
-  missing. Long tiers show five rows (unearned first) and a "see all" link to
-  `/badges`. Following any link in the box closes the menu.
-- **Level and description** — under the bar, "level N of M" and an optional
-  one-line description per tier position, from the component's translations
-  (`user_badge.descriptions.tier_N`; blank shows none). Hidden in the avatar
-  menu, which is long enough already.
+- **Tier progress in the avatar menu** — the tier reached ("level N of M"), a
+  progress bar towards the next one, "X challenges away from @group" and a
+  checklist of that tier's badges, ticked when earned. Long tiers show five
+  rows (unearned first) and a "see all" link to `/badges`. A leading
+  `[prefix]` in a badge name is not shown. Following any link in the box
+  closes the menu.
+- **Description** — an optional line per tier position, from the component's
+  translations (`user_badge.descriptions.tier_N`; blank shows none). Hidden in
+  the avatar menu, which is long enough already.
 - **The reached tier stays on show** — once every tier is complete, the last
   one keeps its full bar and description, with a closing message instead of
   the checklist.

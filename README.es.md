@@ -10,13 +10,14 @@ completar el conjunto desbloquea un grupo.
 
 ## Características
 
-- **Progreso por nivel en el menú del avatar**: el nivel actual, cuántas de sus
-  insignias se consiguieron, una barra de progreso y la lista de las que faltan.
-  Los niveles largos muestran cinco filas (primero las que faltan) y un enlace
-  «ver todos» a `/badges`. Seguir cualquier enlace del recuadro cierra el menú.
-- **Nivel y descripción**: bajo la barra, «nivel N de M» y una descripción opcional de
-  una línea por posición de nivel, desde las traducciones del componente
-  (`user_badge.descriptions.tier_N`; vacía no muestra nada). En el menú del
+- **Progreso por nivel en el menú del avatar**: el nivel alcanzado («nivel N de M»),
+  una barra de progreso hacia el siguiente, «a X retos de ser @grupo» y la lista de
+  insignias de ese nivel, con tick las conseguidas. Los niveles largos muestran cinco
+  filas (primero las que faltan) y un enlace «ver todos» a `/badges`. El `[prefijo]`
+  inicial del nombre de una insignia no se muestra. Seguir cualquier enlace del recuadro
+  cierra el menú.
+- **Descripción**: una línea opcional por posición de nivel, desde las traducciones del
+  componente (`user_badge.descriptions.tier_N`; vacía no muestra nada). En el menú del
   avatar se oculta para no alargarlo.
 - **El nivel alcanzado sigue a la vista**: cuando se completan todos los niveles, el
   último conserva su barra llena y su descripción, con un mensaje de cierre en lugar de

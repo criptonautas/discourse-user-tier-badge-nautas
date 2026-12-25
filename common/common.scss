@@ -33,7 +33,6 @@
 
     .d-icon {
       flex: 0 0 auto;
-      font-size: var(--font-down-2);
     }
 
     &.--earned .d-icon {
@@ -79,16 +78,14 @@
     font-weight: 700;
   }
 
-  &__progress-count {
+  &__position {
     color: var(--primary-medium);
     font-weight: 400;
   }
 
-  &__position {
-    display: block;
-    margin-top: var(--space-2);
-    color: var(--primary-medium);
-    font-size: var(--font-down-2);
+  &__next {
+    margin: var(--space-2) 0 0;
+    font-size: var(--font-down-1);
   }
 
   &__description {
