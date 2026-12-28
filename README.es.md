@@ -49,6 +49,9 @@ El recuadro se inserta en el outlet `custom-user-menu-after-user-info`, que solo
 se rompe. El bloque `theme:user-tier-badge:badge` sigue registrado para los temas que quieran
 colocarlo ellos mismos en un outlet de bloques.
 
+El recuadro tiene su propio outlet, `user-tier-badge-after-level`, justo debajo del nivel, para
+los temas que quieran sumarle algo.
+
 ## Insignias recientes en la barra lateral derecha
 
 [Right Sidebar Blocks](https://github.com/discourse/discourse-right-sidebar-blocks)

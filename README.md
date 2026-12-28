@@ -50,6 +50,9 @@ provides (a fork of Manuel Kostka's Custom User Menu). Without it the box simply
 doesn't show; nothing breaks. The block `theme:user-tier-badge:badge` is still
 registered for themes that want to place the box in a block outlet themselves.
 
+The box has an outlet of its own, `user-tier-badge-after-level`, right under the
+level, for themes that add to it.
+
 ## Recent tier badges in the right sidebar
 
 [Right Sidebar Blocks](https://github.com/discourse/discourse-right-sidebar-blocks)

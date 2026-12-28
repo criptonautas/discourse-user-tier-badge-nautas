@@ -3,6 +3,7 @@ import { on } from "@ember/modifier";
 import { action } from "@ember/object";
 import { service } from "@ember/service";
 import AsyncContent from "discourse/components/async-content";
+import PluginOutlet from "discourse/components/plugin-outlet";
 import dIcon from "discourse/helpers/d-icon";
 import { ajax } from "discourse/lib/ajax";
 import { bind } from "discourse/lib/decorators";
@@ -225,6 +226,8 @@ export default class UserTierBadge extends Component {
                     }}
                   </span>
                 </span>
+                {{! For a theme to add to the level: nautalist puts the month's karma here. }}
+                <PluginOutlet @name="user-tier-badge-after-level" />
                 <progress value={{data.value}} max={{data.max}}></progress>
                 {{#if data.next}}
                   <p class="user-tier-badge__next">
